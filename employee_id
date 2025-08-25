@@ -1,0 +1,16 @@
+<form method="post" action="attendance_mark.php">
+    <select name="employee_id" required>
+        <?php
+        $emps = $conn->query("SELECT id, name FROM employees");
+        while ($e = $emps->fetch_assoc()) {
+            echo "<option value='{$e['id']}'>".esc($e['name'])."</option>";
+        }
+        ?>
+    </select>
+    <input type="date" name="date" required>
+    <select name="status" required>
+        <option value="present">Có mặt</option>
+        <option value="absent">Vắng</option>
+    </select>
+    <button type="submit">Chấm công</button>
+</form>
